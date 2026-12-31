@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Hover Gloss",
+  "version": "1.0.9",
+  "description": "Link with Translate for Zotero to optionally save translations and display Apple-style frosted glass hover bubbles across the entire PDF.",
+  "author": "Anze Xie",
+  "homepage_url": "https://github.com/Anze-Xie/Zotero-HoverGloss",
+  "icons": {
+    "48": "chrome/content/icon.svg",
+    "96": "chrome/content/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "hover-gloss@anze-xie.github.io",
+      "update_url": "https://raw.githubusercontent.com/Anze-Xie/Zotero-HoverGloss/main/update.json",
+      "strict_min_version": "6.999",
+      "strict_max_version": "11.*"
+    }
+  }
+}

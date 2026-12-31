@@ -1,0 +1,791 @@
+/* ==========================================================================
+   Hover Gloss for Zotero — Apple Minimalist Frosted Glass UI
+   ========================================================================== */
+
+:root {
+  --zhg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Helvetica Neue", "Segoe UI Variable Text", "Microsoft YaHei UI",
+    sans-serif;
+  --zhg-accent: #007aff;
+  --zhg-accent-hover: #0066d6;
+  --zhg-danger: #ff3b30;
+
+  /* Light frosted glass tokens */
+  --zhg-glass-bg: rgba(255, 255, 255, 0.78);
+  --zhg-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --zhg-glass-border: rgba(0, 0, 0, 0.085);
+  --zhg-glass-inner-glow: rgba(255, 255, 255, 0.92);
+  --zhg-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.13),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  --zhg-text-primary: rgba(28, 28, 30, 0.95);
+  --zhg-text-secondary: rgba(99, 99, 102, 0.9);
+  --zhg-input-bg: rgba(118, 118, 128, 0.1);
+  --zhg-input-focus-bg: rgba(255, 255, 255, 0.96);
+  --zhg-mark-line: rgba(0, 122, 255, 0.44);
+  --zhg-mark-bg: rgba(0, 122, 255, 0.045);
+  --zhg-mark-bg-active: rgba(0, 122, 255, 0.16);
+}
+
+.zhg-theme-dark {
+  --zhg-accent: #0a84ff;
+  --zhg-accent-hover: #409cff;
+  --zhg-danger: #ff453a;
+
+  /* Dark frosted glass tokens */
+  --zhg-glass-bg: rgba(38, 38, 42, 0.78);
+  --zhg-glass-bg-strong: rgba(44, 44, 48, 0.9);
+  --zhg-glass-border: rgba(255, 255, 255, 0.14);
+  --zhg-glass-inner-glow: rgba(255, 255, 255, 0.14);
+  --zhg-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.46),
+    0 3px 10px rgba(0, 0, 0, 0.25);
+  --zhg-text-primary: rgba(245, 245, 247, 0.96);
+  --zhg-text-secondary: rgba(174, 174, 178, 0.88);
+  --zhg-input-bg: rgba(255, 255, 255, 0.09);
+  --zhg-input-focus-bg: rgba(58, 58, 62, 0.96);
+  --zhg-mark-line: rgba(10, 132, 255, 0.62);
+  --zhg-mark-bg: rgba(10, 132, 255, 0.08);
+  --zhg-mark-bg-active: rgba(10, 132, 255, 0.22);
+}
+
+/* ==========================================================================
+   Non-invasive PDF Page Overlay Layer (never alters PDF.js .textLayer DOM)
+   ========================================================================== */
+.zhg-overlay-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.zhg-mark {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 3px;
+  background: var(--zhg-mark-bg);
+  box-shadow: inset 0 -1.5px 0 var(--zhg-mark-line);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.zhg-mark.is-active {
+  background: var(--zhg-mark-bg-active);
+  box-shadow: inset 0 -2px 0 var(--zhg-accent);
+}
+
+.zhg-mark--hidden {
+  background: transparent;
+  box-shadow: none;
+}
+
+.zhg-mark--hidden.is-active {
+  background: var(--zhg-mark-bg-active);
+  box-shadow: inset 0 -1.5px 0 var(--zhg-accent);
+}
+
+/* ==========================================================================
+   Apple Frosted Glass Hover Bubble (Ultra-Compact Chinese-Only)
+   ========================================================================== */
+.zhg-bubble {
+  position: fixed;
+  z-index: 2147483000;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 20px));
+  min-width: 0;
+  padding: 3px 7px;
+  border-radius: 9px;
+  font-family: var(--zhg-font);
+  background: var(--zhg-glass-bg);
+  color: var(--zhg-text-primary);
+  border: 0.5px solid var(--zhg-glass-border);
+  box-shadow: var(--zhg-glass-shadow),
+    inset 0 0.5px 0 var(--zhg-glass-inner-glow);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+
+.zhg-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.zhg-bubble.is-below {
+  transform: translateY(-4px) scale(0.96);
+}
+
+.zhg-bubble.is-below.is-visible {
+  transform: translateY(0) scale(1);
+}
+
+/* Subtle glass caret arrow pointing toward the hovered word */
+.zhg-bubble::after {
+  content: "";
+  position: absolute;
+  left: var(--zhg-arrow-x, 50%);
+  bottom: -3.5px;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--zhg-glass-bg);
+  border-right: 0.5px solid var(--zhg-glass-border);
+  border-bottom: 0.5px solid var(--zhg-glass-border);
+  border-bottom-right-radius: 1.5px;
+  pointer-events: none;
+}
+
+.zhg-bubble.is-below::after {
+  bottom: auto;
+  top: -3.5px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 0.5px solid var(--zhg-glass-border);
+  border-top: 0.5px solid var(--zhg-glass-border);
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 1.5px;
+}
+
+.zhg-bubble-main {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.zhg-bubble-content {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.zhg-bubble-zh {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.zhg-bubble-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--zhg-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+/* Micro actions do not occupy any width until the pointer moves onto the bubble */
+.zhg-bubble-actions {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.zhg-bubble:hover .zhg-bubble-actions,
+.zhg-bubble.is-editing .zhg-bubble-actions {
+  display: flex;
+}
+
+.zhg-icon-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--zhg-text-secondary);
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.zhg-icon-btn:hover {
+  background: var(--zhg-input-bg);
+  color: var(--zhg-text-primary);
+}
+
+.zhg-icon-btn--danger:hover {
+  background: rgba(255, 59, 48, 0.14);
+  color: var(--zhg-danger);
+}
+
+/* Inline quick-edit mode inside bubble */
+.zhg-bubble-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.zhg-bubble-input {
+  flex: 1 1 auto;
+  min-width: 150px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--zhg-glass-border);
+  background: var(--zhg-input-focus-bg);
+  color: var(--zhg-text-primary);
+  font-family: var(--zhg-font);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.zhg-bubble-input:focus {
+  border-color: var(--zhg-accent);
+  box-shadow: 0 0 0 2.5px rgba(0, 122, 255, 0.18);
+}
+
+/* ==========================================================================
+   Selection Popup Integration Bar (pairs with Translate for Zotero)
+   ========================================================================== */
+.zhg-save-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  font-family: var(--zhg-font);
+  background: var(--zhg-glass-bg);
+  border: 0.5px solid var(--zhg-glass-border);
+  box-shadow: inset 0 0.5px 0 var(--zhg-glass-inner-glow);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 230px;
+}
+
+.zhg-save-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 0.5px solid transparent;
+  background: var(--zhg-input-bg);
+  color: var(--zhg-text-primary);
+  font-family: var(--zhg-font);
+  font-size: 12px;
+  line-height: 1.35;
+  outline: none;
+  transition: background-color 140ms ease, border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.zhg-save-input::placeholder {
+  color: var(--zhg-text-secondary);
+}
+
+.zhg-save-input:focus {
+  background: var(--zhg-input-focus-bg);
+  border-color: var(--zhg-accent);
+  box-shadow: 0 0 0 2.5px rgba(0, 122, 255, 0.18);
+}
+
+.zhg-pill-btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: var(--zhg-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 130ms ease, transform 90ms ease, opacity 130ms ease;
+}
+
+.zhg-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.zhg-pill-btn--primary {
+  background: var(--zhg-accent);
+  color: #ffffff;
+}
+
+.zhg-pill-btn--primary:hover {
+  background: var(--zhg-accent-hover);
+}
+
+.zhg-pill-btn--saved {
+  background: rgba(52, 199, 89, 0.18);
+  color: #248a3d;
+}
+
+.zhg-theme-dark .zhg-pill-btn--saved {
+  color: #30d158;
+}
+
+.zhg-pill-btn--ghost {
+  background: var(--zhg-input-bg);
+  color: var(--zhg-text-primary);
+}
+
+.zhg-pill-btn--ghost:hover {
+  background: rgba(118, 118, 128, 0.2);
+}
+
+.zhg-pill-btn--danger {
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--zhg-danger);
+  padding: 5px 8px;
+}
+
+.zhg-pill-btn--danger:hover {
+  background: rgba(255, 59, 48, 0.22);
+}
+
+/* ==========================================================================
+   Toolbar Pill Button & Frosted Glass Glossary Manager Popover
+   ========================================================================== */
+.zhg-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  margin: 0 4px;
+  border-radius: 999px;
+  border: 0.5px solid var(--zhg-glass-border);
+  background: var(--zhg-input-bg);
+  color: inherit;
+  font-family: var(--zhg-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.zhg-toolbar-btn:hover {
+  border-color: var(--zhg-accent);
+  background: rgba(0, 122, 255, 0.12);
+}
+
+.zhg-toolbar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--zhg-accent);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.zhg-manager {
+  position: fixed;
+  z-index: 2147483001;
+  width: 316px;
+  max-height: min(460px, calc(100vh - 80px));
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 16px;
+  font-family: var(--zhg-font);
+  background: var(--zhg-glass-bg-strong);
+  color: var(--zhg-text-primary);
+  border: 0.5px solid var(--zhg-glass-border);
+  box-shadow: var(--zhg-glass-shadow),
+    inset 0 0.5px 0 var(--zhg-glass-inner-glow);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-sizing: border-box;
+}
+
+.zhg-manager.zhg-hidden {
+  display: none;
+}
+
+.zhg-manager-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.zhg-manager-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.zhg-manager-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: var(--zhg-input-bg);
+}
+
+.zhg-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.zhg-manager-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  border: 0.5px solid transparent;
+  background: var(--zhg-input-bg);
+  color: var(--zhg-text-primary);
+  font-family: var(--zhg-font);
+  font-size: 12px;
+  outline: none;
+}
+
+.zhg-manager-search:focus {
+  background: var(--zhg-input-focus-bg);
+  border-color: var(--zhg-accent);
+}
+
+.zhg-manager-list {
+  flex: 1 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.zhg-manager-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--zhg-input-bg);
+}
+
+.zhg-manager-item-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.zhg-manager-term {
+  font-size: 12px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.zhg-manager-zh {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--zhg-text-secondary);
+  word-break: break-word;
+}
+
+.zhg-manager-empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--zhg-text-secondary);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Left Sidebar 5th Tab ("Bubbles") & Management Panel
+   ========================================================================== */
+.zhg-hidden {
+  display: none !important;
+}
+
+.zhg-sidebar-tab-btn {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--zhg-text-secondary);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0 1px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.zhg-sidebar-tab-btn:hover {
+  background: rgba(118, 118, 128, 0.14);
+  color: var(--zhg-text-primary);
+}
+
+.zhg-sidebar-tab-btn.is-active {
+  background: rgba(0, 122, 255, 0.14);
+  color: var(--zhg-accent);
+}
+
+/* Visually deactivate the 4 native sidebar tabs while our 5th Bubbles tab is selected */
+.zhg-sidebar-override-active > .tab:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active > [class*="active"]:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active > [class*="selected"]:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active > [class*="toggled"]:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active button:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active [role="tab"]:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active button:not(.zhg-sidebar-tab-btn)::before,
+.zhg-sidebar-override-active button:not(.zhg-sidebar-tab-btn)::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.zhg-sidebar-override-active button:not(.zhg-sidebar-tab-btn),
+.zhg-sidebar-override-active [role="tab"]:not(.zhg-sidebar-tab-btn) {
+  opacity: 0.72;
+}
+
+.zhg-sidebar-override-active button:not(.zhg-sidebar-tab-btn):hover,
+.zhg-sidebar-override-active [role="tab"]:not(.zhg-sidebar-tab-btn):hover {
+  opacity: 1;
+  background: rgba(118, 118, 128, 0.14) !important;
+  background-color: rgba(118, 118, 128, 0.14) !important;
+}
+
+.zhg-sidebar-tab-badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--zhg-accent);
+  color: #ffffff;
+  font-family: var(--zhg-font);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 13px;
+  text-align: center;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.zhg-sidebar-panel {
+  position: fixed;
+  z-index: 2147482900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 8px;
+  font-family: var(--zhg-font);
+  background: #f6f6f8;
+  color: var(--zhg-text-primary);
+  border-top: 0.5px solid var(--zhg-glass-border);
+  border-right: 0.5px solid var(--zhg-glass-border);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.zhg-theme-dark .zhg-sidebar-panel {
+  background: #222226;
+}
+
+.zhg-sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.zhg-sb-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.zhg-sb-head-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zhg-sb-mini-btn {
+  appearance: none;
+  border: 0.5px solid var(--zhg-glass-border);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--zhg-text-primary);
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-family: var(--zhg-font);
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.zhg-theme-dark .zhg-sb-mini-btn {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.zhg-sb-mini-btn:hover {
+  border-color: var(--zhg-accent);
+  color: var(--zhg-accent);
+}
+
+.zhg-sb-mini-btn--danger:hover {
+  border-color: var(--zhg-danger);
+  color: var(--zhg-danger);
+}
+
+.zhg-sb-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 0.5px solid var(--zhg-glass-border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--zhg-text-primary);
+  font-family: var(--zhg-font);
+  font-size: 12px;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.zhg-theme-dark .zhg-sb-search {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.zhg-sb-search:focus {
+  border-color: var(--zhg-accent);
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.16);
+}
+
+.zhg-sb-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--zhg-input-bg);
+  flex-shrink: 0;
+}
+
+.zhg-sb-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--zhg-text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.zhg-sb-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.zhg-sb-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 0.5px solid var(--zhg-glass-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.zhg-theme-dark .zhg-sb-card {
+  background: rgba(48, 48, 52, 0.88);
+}
+
+.zhg-sb-card:hover {
+  border-color: rgba(0, 122, 255, 0.35);
+}
+
+.zhg-sb-card-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.zhg-sb-card-zh {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--zhg-text-primary);
+  word-break: break-word;
+}
+
+.zhg-sb-card-en {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.32;
+  color: var(--zhg-text-secondary);
+  word-break: break-word;
+}
+
+.zhg-sb-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.zhg-sb-inline-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--zhg-accent);
+  background: var(--zhg-input-focus-bg);
+  color: var(--zhg-text-primary);
+  font-family: var(--zhg-font);
+  font-size: 12px;
+  outline: none;
+}
+
+.zhg-sb-empty {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--zhg-text-secondary);
+  line-height: 1.6;
+}
