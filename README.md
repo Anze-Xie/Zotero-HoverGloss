@@ -1,154 +1,157 @@
 # Zotero HoverGloss
 
+**English** | [简体中文](README_zh.md)
+
 [![Zotero Version](https://img.shields.io/badge/Zotero-7%20--%2011-CC2936?style=flat-square)](https://www.zotero.org/)
 [![Version](https://img.shields.io/badge/Version-1.0.9-007AFF?style=flat-square)](https://github.com/Anze-Xie/Zotero-HoverGloss)
 [![License](https://img.shields.io/badge/License-MIT-34C759?style=flat-square)](LICENSE)
 
-面向 **Zotero 7 – 11** 的轻量级 PDF 悬停译文气泡插件。插件与 **[Translate for Zotero](https://github.com/windingwind/zotero-pdf-translate)** 无缝联动，支持按需保存术语/词句译文，并在整篇 PDF 中实现**纯鼠标悬停自动弹出** Apple 极简毛玻璃译文气泡，彻底告别反复划词与重复翻译。
+A lightweight PDF hover-translation bubble plugin for **Zotero 7 – 11**. Designed to pair seamlessly with **[Translate for Zotero](https://github.com/windingwind/zotero-pdf-translate)**, HoverGloss lets you optionally save translations for words or phrases and automatically displays minimalist frosted-glass hover bubbles across every occurrence in the PDF—no repeated selection or re-translation needed.
 
-## 效果预览
+## Preview
 
-![Zotero HoverGloss 演示效果](image/demo.png)
-
----
-
-## 核心特性
-
-- **联动 Translate for Zotero，按需可选保存**
-  - 在 PDF 阅读器中划选英文单词、术语或短句后，弹窗底部自动呈现保存栏并实时同步 `Translate for Zotero` 的译文结果。
-  - 自动清理译文末尾多余的句号（如 `。`、`.`，保留省略号 `...` 及 `e.g.` 等常见缩写），支持保存前直接修改。
-  - 不需要保存时直接点击空白处关闭，不产生多余高亮或冗余记录。
-- **全篇 PDF 自动匹配与精准对齐**
-  - 保存任一英文词条后，自动在整篇 PDF 的所有出现位置生成极细下划线（支持随时隐藏）。
-  - 优先复用 Zotero 内置 PDF 引擎的逐字符精确边界框（`chars`），精准贴合双栏排版、两端对齐词距、跨行连字符与 `fi`/`fl` 连字。
-- **极简毛玻璃悬停气泡**
-  - 鼠标移至已保存词条上方即可自动弹出紧凑的中文译文气泡，无需再次划选或点击。
-  - 自动适配 Zotero 浅色、护眼与深色阅读主题；鼠标移入气泡后可快捷点击 `✎` 编辑释义或 `×` 删除词条。
-- **左侧栏独立「气泡」管理标签页**
-  - 在 PDF 阅读器左侧栏顶部（缩略图 / 批注 / 大纲 / 书签 右侧）新增专属气泡标签页与数量角标，集中展示本篇全部已保存词条。
-  - 支持关键词检索、原地编辑、单项删除、二次确认清空、开关下划线/已有高亮批注悬停，以及一键导出 Markdown 词表。
-- **零侵入式交互与历史批注兼容**
-  - 不修改 PDF.js 原生文字层，不影响正常划词、复制、缩放、搜索与标注操作。
-  - 默认兼容你此前通过高亮批注记录的译文注释，悬停即可查看气泡（可在左侧栏或工具栏随时关闭）。
+![Zotero HoverGloss Demo](image/demo.png)
 
 ---
 
-## 环境要求
+## Features
 
-| 项目 | 说明 |
+- **Seamless Integration with Translate for Zotero (Optional Save)**
+  - When you select an English word, term, or phrase in the PDF reader, a minimalist save bar appears at the bottom of the selection popup and automatically syncs the translation from `Translate for Zotero`.
+  - Automatically trims trailing periods (`。`, `.`) appended by translation engines (while preserving ellipses `...` and common abbreviations such as `e.g.`), and lets you edit the translation before saving.
+  - Simply click away if you do not want to save—leaving zero highlights or clutter behind.
+- **Whole-PDF Matching & Pixel-Accurate Alignment**
+  - Once a term is saved, all occurrences across the entire PDF are subtly underlined (toggleable at any time).
+  - Prioritizes Zotero's native per-character PDF bounding boxes (`chars`) and unmerged vector text runs, ensuring crisp alignment even in two-column justified layouts, hyphenated line wraps, and `fi`/`fl` ligatures.
+- **Minimalist Frosted-Glass Hover Bubbles**
+  - Hover over any saved term to display a compact translation bubble automatically—no clicking or re-selecting required.
+  - Automatically adapts to Zotero Light, Sepia, and Dark reader themes. Move the pointer onto the bubble to quickly edit (`✎`) or delete (`×`) an entry.
+- **Dedicated Left-Sidebar "Bubbles" Tab**
+  - Adds a dedicated 5th tab with a live count badge to the PDF reader's left sidebar (next to Thumbnails / Annotations / Outline / Bookmarks) to manage all saved bubbles for the current paper.
+  - Supports instant search, inline editing, single-item deletion, confirmed bulk clear, underline/annotation-hover toggles, and one-click Markdown table export.
+- **Non-Invasive & Compatible with Existing Highlights**
+  - Never mutates PDF.js native text layers, preserving normal text selection, copying, zooming, search, and annotation workflows.
+  - Works out of the box with existing highlight annotation comments (can be toggled off anytime in the sidebar or toolbar).
+
+---
+
+## Requirements
+
+| Item | Details |
 | :--- | :--- |
-| **Zotero 版本** | Zotero 7.0 – 11.*（已在 `manifest.json` 中声明 `strict_min_version: 6.999`、`strict_max_version: 11.*`） |
-| **推荐搭配插件** | [Translate for Zotero](https://github.com/windingwind/zotero-pdf-translate)（若未安装也可直接在保存栏手动输入译文） |
+| **Zotero Version** | Zotero 7.0 – 11.* (`strict_min_version: 6.999`, `strict_max_version: 11.*` in `manifest.json`) |
+| **Recommended Companion** | [Translate for Zotero](https://github.com/windingwind/zotero-pdf-translate) (optional; you can also type translations manually in the save bar) |
 
 ---
 
-## 安装指南
+## Installation
 
-1. 从 [GitHub Releases](https://github.com/Anze-Xie/Zotero-HoverGloss/releases) 或本仓库根目录获取最新版本的 `zotero-hover-gloss.xpi`。
-2. 打开 Zotero，依次点击顶部菜单 **工具 (Tools) → 插件 (Plugins / Add-ons)**。
-3. 点击右上角齿轮图标，选择 **从文件安装插件 (Install Plugin From File...)**（也可直接将 `.xpi` 文件拖入插件管理窗口）。
-4. 选中 `zotero-hover-gloss.xpi` 完成安装，并重启 Zotero 使插件生效。
-
----
-
-## 使用说明
-
-1. **划词与可选保存**：在 Zotero 内置 PDF 阅读器中划选英文词句，等待 `Translate for Zotero` 返回译文后，底部保存栏会自动填入并去除末尾句号；点击 **「保存气泡」**（或微调后按 `Enter`）即可保存。
-2. **全篇悬停查看**：之后鼠标移到该词在当前 PDF 中的任意出现位置，上方会自动弹出毛玻璃中文气泡。
-3. **快捷修改与删除**：
-   - 方式一：将鼠标轻移进悬停气泡内，点击 `✎` 原地修改或 `×` 删除；
-   - 方式二：打开左侧栏第 5 个 **气泡标签页**，搜索、编辑、删除或一键清空本篇所有词条；
-   - 方式三：重新划选已保存的词条，在划词弹窗中点击 **「更新气泡」** 或 **「删」**。
-4. **导出词表**：在左侧栏气泡面板点击 **「复制」**，即可将当前文献的术语表导出为 Markdown 表格。
+1. Download the latest `zotero-hover-gloss.xpi` from [GitHub Releases](https://github.com/Anze-Xie/Zotero-HoverGloss/releases) or the root directory of this repository.
+2. Open Zotero and go to **Tools → Plugins** (or **Add-ons**).
+3. Click the gear icon in the top-right corner and choose **Install Plugin From File...** (or drag and drop the `.xpi` file directly into the Plugins Manager window).
+4. Select `zotero-hover-gloss.xpi` and restart Zotero to activate the plugin.
 
 ---
 
-## 数据存储与 Zotero 数据目录
+## Usage
 
-本插件采用 **按篇独立存储** 策略，避免所有文献堆叠在单个超长 JSON 文件中：
+1. **Select & Optionally Save**: Highlight an English word or phrase in Zotero's built-in PDF reader. Once `Translate for Zotero` returns a result, the save bar auto-fills the cleaned translation; click **Save** (or edit and press `Enter`) to save it.
+2. **Hover Anywhere in the PDF**: Move your cursor over any occurrence of that term in the current PDF to view its frosted-glass translation bubble immediately.
+3. **Quick Edit & Delete**:
+   - **In the bubble**: Move your cursor into the hover bubble and click `✎` to edit inline or `×` to remove.
+   - **In the left sidebar**: Open the 5th **Bubbles** tab to search, edit, delete individual entries, or clear all entries for the paper.
+   - **In the selection popup**: Re-select a saved term and click **Update** or **Delete**.
+4. **Export Glossary**: Click **Copy** in the sidebar panel to copy the current paper's glossary as a Markdown table.
 
-1. **常规文献条目（默认，推荐）——条目下独立子笔记**
-   - 当你为某篇论文保存第一个悬停气泡时，插件会自动在该论文条目下创建一条专属子笔记 **`Hover Gloss 气泡词表`**（紧跟在 `PDF` 附件下方显示）：
+---
+
+## Data Storage & Zotero Data Directory
+
+HoverGloss uses **per-paper independent storage** instead of piling all papers into a single monolithic file:
+
+1. **Standard Library Items (Default & Recommended) — Child Note Under Each Paper**
+   - Saving your first bubble on a paper automatically creates a dedicated child note titled **`Hover Gloss 气泡词表`** right underneath the `PDF` attachment:
      ```text
      ▾ A Multi-Segment, Soft Growing Robot with Selective Steering
        ├─ PDF
        └─ Hover Gloss 气泡词表
      ```
-   - 笔记内部为清晰的 Markdown/HTML 双列表格（英文词条 / 中文释义），可在 Zotero 笔记编辑器中直接查看、搜索或手工编辑，修改后会自动实时同步回 PDF 悬停气泡。
-   - **随 Zotero 官方同步自动多设备同步**，删除文献时随条目一并管理；清空某篇论文全部气泡后会自动清理空子笔记。
-2. **独立无父条目 PDF 附件（回退方案）**
-   - 对于直接拖入 Zotero 且尚未归属文献条目的独立 PDF，按附件 Key 单独保存至 `<Zotero 数据目录>/hover-gloss/<附件Key>.json`（一篇一文件）。
+   - The note stores a clean two-column HTML table (English Term / Translation) that you can inspect, search, or edit directly in Zotero's Note Editor—manual edits sync back to your PDF hover bubbles automatically.
+   - **Syncs natively across devices via Zotero Sync** and stays organized with each paper. Clearing all bubbles for a paper automatically removes the empty child note.
+2. **Standalone PDFs Without a Parent Item (Fallback)**
+   - For top-level standalone PDFs without parent bibliographic metadata, terms are stored individually per PDF at `<Zotero Data Directory>/hover-gloss/<AttachmentKey>.json`.
 
-### 如何查找当前 Zotero 数据目录（推荐）
+### How to Locate Your Zotero Data Directory (Recommended)
 
-无论是否修改过默认存储路径，最准确的方式是在 Zotero 内直接打开：
+Regardless of whether you have customized your storage path, the most reliable way to locate it is inside Zotero:
 
-1. 打开 Zotero 软件；
-2. 点击顶部菜单 **编辑 (Edit) → 设置 / 首选项 (Settings / Preferences) → 高级 (Advanced) → 文件和文件夹 (Files and Folders)**；
-3. 在 **数据存储位置 (Data Directory Location)** 区域点击 **打开数据文件夹 (Show Data Directory)**。
+1. Open Zotero.
+2. Navigate to **Edit → Settings / Preferences → Advanced → Files and Folders**.
+3. Under **Data Directory Location**, click **Show Data Directory**.
 
-打开后的文件夹即为当前生效的 Zotero 数据目录，通常包含以下核心内容：
+The opened folder is your active Zotero Data Directory, which typically contains:
 
-- `zotero.sqlite`：文献条目、子笔记（含每篇论文的 `Hover Gloss 气泡词表`）与元数据核心数据库
-- `storage/`：PDF 附件等本地文件存储目录
-- `hover-gloss/`：独立无父条目 PDF 的单篇词表目录（仅当存在独立 PDF 词条时生成）
+- `zotero.sqlite`: Core library database containing items, metadata, and per-paper child notes (`Hover Gloss 气泡词表`)
+- `storage/`: Local storage directory for PDF attachments
+- `hover-gloss/`: Per-file glossary folder for standalone PDFs without parent items (created only when needed)
 
-### 各操作系统默认数据目录位置
+### Default Data Directory Paths by OS
 
-| 操作系统 | 默认数据目录路径 | 说明 |
+| Operating System | Default Data Directory | Notes |
 | :--- | :--- | :--- |
-| **Windows** | `C:\Users\<用户名>\Zotero` | 配置与配置文件目录通常位于 `C:\Users\<用户名>\AppData\Roaming\Zotero` |
-| **macOS** | `~/Zotero` | 配置目录通常位于 `~/Library/Application Support/Zotero` |
-| **Linux** | `~/Zotero` | 配置目录通常位于 `~/.zotero/zotero/` |
+| **Windows** | `C:\Users\<Username>\Zotero` | Profile/configuration files typically live in `C:\Users\<Username>\AppData\Roaming\Zotero` |
+| **macOS** | `~/Zotero` | Profile/configuration files typically live in `~/Library/Application Support/Zotero` |
+| **Linux** | `~/Zotero` | Profile/configuration files typically live in `~/.zotero/zotero/` |
 
-### 备份与迁移注意事项
+### Backup & Migration Precautions
 
-- **操作前完全退出 Zotero**：备份、复制或迁移数据目录前务必完全关闭 Zotero，避免文件被占用导致复制不完整或写入损坏。
-- **切勿直接放进网盘同步文件夹**：不要将整个 Zotero 数据目录直接放在 OneDrive、iCloud、坚果云等网盘同步目录中，以免多端冲突损坏 `zotero.sqlite` 数据库。文献、子笔记词表与附件跨设备同步建议使用 Zotero 官方同步或 WebDAV。
-- **自定义目录迁移需完整复制**：若通过 **使用自定义位置 (Custom)** 将数据目录迁移至非系统盘（如 `D:\ZoteroData`），请将原目录下的 `zotero.sqlite`、`storage/`、`hover-gloss/` 等文件完整复制至目标路径，并在迁移前后做好完整备份。
+- **Fully quit Zotero first**: Always close Zotero completely before backing up, copying, or moving your data directory to prevent file locks or partial copies.
+- **Never place the data directory directly inside cloud-sync folders**: Avoid storing the Zotero Data Directory inside OneDrive, iCloud, Nutstore, or Dropbox sync folders, as concurrent syncing can corrupt `zotero.sqlite`. Use Zotero's official Sync or WebDAV instead.
+- **Copy everything when migrating to a custom path**: If you switch to a **Custom** location (e.g., `D:\ZoteroData`), copy `zotero.sqlite`, `storage/`, and `hover-gloss/` completely and keep a full backup before and after migration.
 
 ---
 
-## 本地开发与构建
+## Development & Build
 
-### 目录结构
+### Project Structure
 
 ```text
 Zotero-HoverGloss/
 ├── addon/
-│   ├── manifest.json                 # Zotero 7–11 插件清单
-│   ├── bootstrap.js                  # Restartless 插件生命周期入口
+│   ├── manifest.json                 # Zotero 7–11 plugin manifest
+│   ├── bootstrap.js                  # Restartless plugin lifecycle entry
 │   └── chrome/content/
-│       ├── icon.svg                  # 插件图标
-│       ├── matcher.js                # 词条规范化、逐字符坐标匹配与译文清洗
-│       ├── storage.js                # 条目下独立子笔记词表存储、单篇回退与 Markdown 导出
-│       ├── readerBridge.js           # Zotero 阅读器桥接、悬停气泡与左侧栏面板
-│       └── styles.css                # Apple 毛玻璃主题样式
+│       ├── icon.svg                  # Plugin icon
+│       ├── matcher.js                # Term normalization, per-char matching & translation cleaning
+│       ├── storage.js                # Per-paper child note storage, standalone fallback & Markdown export
+│       ├── readerBridge.js           # Zotero reader bridge, hover bubbles & left sidebar panel
+│       └── styles.css                # Minimalist frosted-glass theme styles
 ├── image/
-│   └── demo.png                      # 演示效果截图
+│   └── demo.png                      # Demo screenshot
 ├── scripts/
-│   └── build-xpi.mjs                 # 零依赖 Node.js XPI 打包脚本
+│   └── build-xpi.mjs                 # Zero-dependency Node.js XPI packager
 ├── tests/
-│   └── matcher.test.mjs              # 匹配与译文清理单元测试
+│   └── matcher.test.mjs              # Unit tests for matching, cleaning & note serialization
 ├── LICENSE
-└── README.md
+├── README.md                         # English README
+└── README_zh.md                      # Simplified Chinese README
 ```
 
-### 运行测试与重新打包
+### Run Tests & Build `.xpi`
 
-要求 Node.js 18+（无需额外 `npm install` 依赖）：
+Requires Node.js 18+ (no external `npm install` dependencies):
 
 ```bash
-# 运行单元测试
+# Run unit tests
 node --test tests/matcher.test.mjs
 
-# 打包生成根目录下的 zotero-hover-gloss.xpi
+# Build zotero-hover-gloss.xpi in the repository root
 node scripts/build-xpi.mjs
 ```
 
 ---
 
-## 作者与开源协议
+## Author & License
 
 - **Author**: [Anze Xie](https://github.com/Anze-Xie)
 - **Repository**: [https://github.com/Anze-Xie/Zotero-HoverGloss](https://github.com/Anze-Xie/Zotero-HoverGloss)
