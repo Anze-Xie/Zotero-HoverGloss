@@ -10,7 +10,9 @@
 
 ## 效果预览
 
-![Zotero HoverGloss 演示效果](image/demo.png)
+![Zotero HoverGloss Demo](image/demo1.png)
+
+![operation](image/demo2.png)
 
 ---
 

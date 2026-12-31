@@ -10,8 +10,9 @@ A lightweight PDF hover-translation bubble plugin for **Zotero 7 – 11**. Desig
 
 ## Preview
 
-![Zotero HoverGloss Demo](image/demo.png)
+![Zotero HoverGloss Demo](image/demo1.png)
 
+![operation](image/demo2.png)
 ---
 
 ## Features
