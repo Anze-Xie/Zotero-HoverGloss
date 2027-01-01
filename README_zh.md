@@ -5,6 +5,7 @@
 [![Zotero Version](https://img.shields.io/badge/Zotero-7%20--%2011-CC2936?style=flat-square)](https://www.zotero.org/)
 [![Version](https://img.shields.io/badge/Version-1.0.9-007AFF?style=flat-square)](https://github.com/Anze-Xie/Zotero-HoverGloss)
 [![License](https://img.shields.io/badge/License-MIT-34C759?style=flat-square)](LICENSE)
+[![Listed in Zotero Chinese](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
 面向 **Zotero 7 – 11** 的轻量级 PDF 悬停译文气泡插件。插件与 **[Translate for Zotero](https://github.com/windingwind/zotero-pdf-translate)** 无缝联动，支持按需保存术语/词句译文，并在整篇 PDF 中实现**纯鼠标悬停自动弹出**极简毛玻璃译文气泡，彻底告别反复划词与重复翻译。
 

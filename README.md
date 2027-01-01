@@ -5,6 +5,7 @@
 [![Zotero Version](https://img.shields.io/badge/Zotero-7%20--%2011-CC2936?style=flat-square)](https://www.zotero.org/)
 [![Version](https://img.shields.io/badge/Version-1.0.9-007AFF?style=flat-square)](https://github.com/Anze-Xie/Zotero-HoverGloss)
 [![License](https://img.shields.io/badge/License-MIT-34C759?style=flat-square)](LICENSE)
+[![Listed in Zotero Chinese](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
 A lightweight PDF hover-translation bubble plugin for **Zotero 7 – 11**. Designed to pair seamlessly with **[Translate for Zotero](https://github.com/windingwind/zotero-pdf-translate)**, HoverGloss lets you optionally save translations for words or phrases and automatically displays minimalist frosted-glass hover bubbles across every occurrence in the PDF—no repeated selection or re-translation needed.
 
